@@ -58,16 +58,7 @@ body[data-game-id] :is(button, [role="button"])[aria-disabled="true"] {
 }
 
 body[data-game-id]::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  opacity: .055;
-  background-image:
-    repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.16) 3px 4px),
-    radial-gradient(circle at center, transparent 25%, rgba(4,2,13,.7) 130%);
-  mix-blend-mode: soft-light;
+  content: none;
 }
 
 body[data-game-id] .page {
@@ -106,18 +97,7 @@ body[data-game-id="memory-plattorna"] #board {
 }
 
 body[data-game-id] .hero-band::before {
-  content: var(--polish-icon);
-  position: absolute;
-  z-index: 1;
-  right: clamp(.65rem, 6vw, 3rem);
-  top: 52%;
-  transform: translateY(-50%) rotate(-9deg);
-  font-size: clamp(4.8rem, 22vw, 8.5rem);
-  line-height: 1;
-  opacity: .12;
-  filter: saturate(1.25) drop-shadow(0 18px 24px rgba(0,0,0,.45));
-  animation: polish-float 7s ease-in-out infinite;
-  pointer-events: none;
+  content: none;
 }
 
 body[data-game-id] .hero-band::after {
@@ -140,22 +120,19 @@ body[data-game-id] .hero-band .grid-floor {
 }
 
 body[data-game-id] .hero-title {
-  text-shadow:
-    0 3px 0 color-mix(in srgb, var(--polish-secondary) 58%, #140a27),
-    0 8px 22px rgba(0,0,0,.5),
-    0 0 28px color-mix(in srgb, var(--polish-primary) 19%, transparent);
+  font-family: ui-rounded, "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  letter-spacing: -.025em;
+  text-shadow: 0 8px 22px rgba(0,0,0,.34);
 }
 
 body[data-game-id] .sun {
-  filter:
-    saturate(1.24)
-    drop-shadow(0 0 22px color-mix(in srgb, var(--polish-warm) 36%, transparent))
-    drop-shadow(0 18px 32px color-mix(in srgb, var(--polish-secondary) 24%, transparent));
+  opacity: .18;
+  filter: saturate(.6);
 }
 
 body[data-game-id] .grid-floor {
-  opacity: .92;
-  filter: drop-shadow(0 0 9px color-mix(in srgb, var(--polish-primary) 34%, transparent));
+  opacity: .2;
+  filter: none;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 28%, #000 82%, transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 28%, #000 82%, transparent);
 }
@@ -172,8 +149,8 @@ body[data-game-id] .fixed-back {
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.12),
     0 8px 22px rgba(3,2,12,.28);
-  backdrop-filter: blur(12px) saturate(1.2);
-  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   transition: transform .16s ease, border-color .16s ease, background .16s ease;
 }
 
@@ -282,16 +259,12 @@ body[data-game-id] .overlay {
 }
 
 body[data-game-id] .overlay::before {
-  content: var(--polish-icon);
-  position: absolute;
-  z-index: -1;
-  right: 7%;
-  top: 8%;
-  font-size: clamp(5rem, 25vw, 10rem);
-  opacity: .055;
-  transform: rotate(10deg);
-  filter: blur(.1px) saturate(1.25);
-  pointer-events: none;
+  content: none;
+}
+
+body[data-game-id] :is(button, .cta, .level-btn, .answer-btn, .mode-btn, .pick-btn) {
+  font-family: ui-rounded, "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  border-radius: 12px;
 }
 
 body[data-game-id] .overlay h1,
@@ -466,38 +439,46 @@ body[data-game-id="superhjalte-spranget"] { --polish-primary:#48ddff; --polish-s
 body[data-game-id="traffa-ratt"] { --polish-primary:#47e6db; --polish-secondary:#ff5c9c; --polish-warm:#ffd84f; --polish-icon:"✏️"; }
 body[data-game-id="vishetens-vag"] { --polish-primary:#58dfb5; --polish-secondary:#8f63e8; --polish-warm:#f4cb59; --polish-icon:"📜"; }
 
-/* Gemensam 80/90-tals arkadriktning. Behåller varje spels egen palett och
-   mekanik, men gör skalet pixelbyggt i stället för generiskt rundat. */
+/* Gemensamt familjeskal. Spelen får behålla sina accentfärger, medan det
+   daterade arkadrastret och de hårda pixelskuggorna ersätts av lugna ytor. */
 body[data-game-id] {
-  image-rendering: pixelated;
-  background-image:
-    linear-gradient(color-mix(in srgb, var(--polish-primary) 7%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--polish-primary) 7%, transparent) 1px, transparent 1px),
-    var(--polish-pattern, none),
-    radial-gradient(circle at 50% -18%, color-mix(in srgb, var(--polish-secondary) 20%, transparent), transparent 44%);
-  background-size: 16px 16px, 16px 16px, auto, auto;
+  --bg: #132137;
+  --bg2: #1a2a42;
+  --panel: #20324c;
+  --outline: #0c1728;
+  --ink: #fffdf8;
+  --ink-soft: #d9dfdf;
+  image-rendering: auto;
+  background:
+    radial-gradient(circle at 8% 0%, color-mix(in srgb, var(--polish-primary) 14%, transparent), transparent 30rem),
+    radial-gradient(circle at 96% 100%, color-mix(in srgb, var(--polish-secondary) 11%, transparent), transparent 32rem),
+    var(--bg);
 }
-body[data-game-id]::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  opacity: .07;
-  background: repeating-linear-gradient(0deg, transparent 0 3px, #120a24 3px 4px);
+
+html:has(body[data-game-id]) { background-color: #132137; }
+
+body[data-game-id]::after { content: none; }
+
+body[data-game-id] :is(
+  .topbar, .hero-band, .hud-chip, .pill, .stat-pill, .mix-chip, .bible-chip,
+  .card, .pack-card, .preset-card, .map-card, .menu-panel, .catalog-panel,
+  .hotbar, .controls-row, .overlay > :is(button,.cta), button, .btn
+) {
+  border-radius: 14px !important;
 }
-body[data-game-id] :is(.topbar, .hero-band, .hud-chip, .pill, .stat-pill, .mix-chip, .bible-chip, .card, .pack-card, .preset-card, .map-card, .menu-panel, .catalog-panel, .hotbar, .controls-row, .overlay > :is(button,.cta), button, .btn) {
-  border-radius: 3px !important;
-}
+
 body[data-game-id] :is(.hud-chip, .pill, .stat-pill, .mix-chip, .bible-chip, .card, .pack-card, .preset-card, .map-card) {
-  box-shadow: 4px 4px 0 var(--outline, #120a24) !important;
+  box-shadow: 0 10px 28px rgba(3, 11, 23, .22) !important;
 }
+
 body[data-game-id] :is(button, .btn, .cta, .preset-card, .map-card):active {
-  transform: translate(3px, 3px) !important;
-  box-shadow: 1px 1px 0 var(--outline, #120a24) !important;
+  transform: translateY(2px) scale(.99) !important;
 }
+
 body[data-game-id] :is(h1, h2, .card-title, .preset-title, .map-title) {
-  text-shadow: 2px 0 var(--outline, #120a24), -2px 0 var(--outline, #120a24), 0 2px var(--outline, #120a24), 2px 2px 0 var(--polish-secondary);
+  font-family: ui-rounded, "Avenir Next", Avenir, "Segoe UI", sans-serif !important;
+  letter-spacing: -.025em !important;
+  text-shadow: none !important;
 }
 
 @keyframes polish-float {

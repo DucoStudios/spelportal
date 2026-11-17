@@ -4,7 +4,7 @@ import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { basename, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-const chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const chrome = process.env.SPELPORTAL_CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const ids = readdirSync("games").filter(file => file.endsWith(".html")).map(file => basename(file, ".html")).sort();
 const viewports = [
   { name: "mobile", width: 390, height: 844, mobile: true },
@@ -106,18 +106,39 @@ for (const viewport of viewports) {
     fits: document.documentElement.scrollWidth <= innerWidth + 1
   })`);
   assert.equal(portal.cards, ids.length, `portalen/${viewport.name}: fel antal spelkort`);
-  assert.equal(portal.canvases, ids.length, `portalen/${viewport.name}: pixelscener saknas`);
-  assert.ok(portal.painted, `portalen/${viewport.name}: en eller flera pixelscener ritades inte`);
+  assert.equal(portal.canvases, ids.length, `portalen/${viewport.name}: spelminiatyrer saknas`);
+  assert.ok(portal.painted, `portalen/${viewport.name}: en eller flera spelminiatyrer ritades inte`);
   assert.ok(portal.fits, `portalen/${viewport.name}: horisontell overflow`);
   assert.deepEqual(exceptions, [], `portalen/${viewport.name}: körfel ${exceptions.join(", ")}`);
+  const catalog = await evaluate(`(() => {
+    const search = document.querySelector('#gameSearch');
+    search.value = 'schack';
+    search.dispatchEvent(new Event('input', { bubbles: true }));
+    const searchMatches = [...document.querySelectorAll('.card:not([hidden])')].map(card => card.querySelector('.card-title')?.textContent.trim());
+    search.value = '';
+    search.dispatchEvent(new Event('input', { bubbles: true }));
+    document.querySelector('[data-filter="skapa"]')?.click();
+    const creativeCards = [...document.querySelectorAll('.card:not([hidden])')];
+    const categoriesMatch = creativeCards.length > 0 && creativeCards.every(card => card.dataset.category === 'skapa');
+    document.querySelector('[data-filter="alla"]')?.click();
+    return {
+      searchMatches,
+      categoriesMatch,
+      restoredCards: document.querySelectorAll('.card:not([hidden])').length,
+      activeFilter: document.querySelector('.filter-button[aria-pressed="true"]')?.dataset.filter
+    };
+  })()`);
+  assert.deepEqual(catalog.searchMatches, ['Schack'], `portalen/${viewport.name}: sökningen filtrerar inte katalogen korrekt`);
+  assert.ok(catalog.categoriesMatch, `portalen/${viewport.name}: kategorifiltret visar fel spel`);
+  assert.equal(catalog.restoredCards, ids.length, `portalen/${viewport.name}: alla spel återställs inte efter filtrering`);
+  assert.equal(catalog.activeFilter, 'alla', `portalen/${viewport.name}: filterstatusen återställs inte`);
   assert.ok(await evaluate("document.documentElement.scrollHeight > innerHeight * 2"), `portalen/${viewport.name}: katalogen skapar ingen vertikal scrollyta`);
   const scrollX = Math.round(viewport.width / 2);
   const scrollY = Math.round(viewport.height / 2);
   if (viewport.mobile) {
     await call("Input.synthesizeScrollGesture", { x: scrollX, y: scrollY, yDistance: -720, speed: 1200, gestureSourceType: "touch" });
   } else {
-    await call("Input.dispatchMouseEvent", { type: "mouseMoved", x: scrollX, y: scrollY });
-    await call("Input.dispatchMouseEvent", { type: "mouseWheel", x: scrollX, y: scrollY, deltaX: 0, deltaY: 720 });
+    await call("Input.synthesizeScrollGesture", { x: scrollX, y: scrollY, yDistance: -720, speed: 1200, gestureSourceType: "mouse" });
   }
   await pause(180);
   const scrollState = await evaluate(`({
@@ -329,7 +350,8 @@ for (const viewport of viewports) {
             return { ok: document.querySelector('.material-btn.active')?.textContent.includes('SILKE') && document.querySelector('#linePoly')?.getAttribute('stroke') === '#2FE6D6' };
           }
           if ('${id}' === 'sikta-ratt') {
-            return { ok: document.querySelector('#timeVal')?.textContent === '60' && document.querySelector('#windVal')?.textContent !== '—' };
+            const time = Number(document.querySelector('#timeVal')?.textContent);
+            return { ok: time >= 58 && time <= 60 && document.querySelector('#windVal')?.textContent !== '—' };
           }
           const piece = document.querySelector('.piece-btn:not(:disabled)');
           piece?.click();

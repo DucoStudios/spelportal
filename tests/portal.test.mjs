@@ -60,6 +60,18 @@ test("alla spel har en unik, spelanpassad thumbnail", () => {
   assert.equal((pixelScenes.match(/case '[a-z0-9-]+':/g) || []).length, gameFiles.length);
 });
 
+test("katalogen använder egna spelminiatyrer och hjälper familjen hitta rätt spel", () => {
+  assert.ok(index.includes('id="gameSearch"'));
+  assert.ok(index.includes('id="surpriseButton"'));
+  for (const filter of ["alla", "snabbt", "lara", "skapa", "tillsammans"]) {
+    assert.ok(index.includes(`data-filter="${filter}"`), `filter saknas: ${filter}`);
+  }
+  assert.ok(index.includes("function updateCatalog()"));
+  assert.ok(index.includes("spelportal-last-played"));
+  assert.doesNotMatch(index, /thumbs\/[a-z0-9-]+\.webp/, "AI-ritade omslag ska inte visas i katalogen");
+  assert.doesNotMatch(index, /[😀-🙏🌀-🫿]/u, "katalogen ska inte använda generiska emoji-ikoner");
+});
+
 test("synliga varumärkesreferenser är borttagna", () => {
   const visibleReferences = /Netflix|Wordle|Rich Dad Poor Dad|Klassisk Snake|Gain-frön/;
   for (const file of ["index.html", ...gameFiles.map(name => `games/${name}`)]) {

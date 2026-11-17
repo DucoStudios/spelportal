@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Familjens spelportal</title>
+  <desc id="desc">Ett handbyggt F av tre färgade spelbrickor på mörkblå botten.</desc>
+  <rect width="512" height="512" rx="112" fill="#17253a"/>
+  <path d="M106 100c0-21 17-38 38-38h224c21 0 38 17 38 38v312c0 21-17 38-38 38H144c-21 0-38-17-38-38z" fill="none" stroke="#fffdf8" stroke-width="14"/>
+  <rect x="158" y="132" width="72" height="248" rx="28" fill="#edc86f"/>
+  <rect x="212" y="132" width="148" height="74" rx="28" fill="#e56f65"/>
+  <rect x="212" y="222" width="112" height="70" rx="28" fill="#72b7a7"/>
+  <circle cx="330" cy="352" r="34" fill="#fffdf8"/>
+</svg>

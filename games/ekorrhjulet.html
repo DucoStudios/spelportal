@@ -78,7 +78,8 @@
   .choice-btn.active { background: var(--cyan); color: var(--outline); }
   .choice-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--outline); }
   .prof-card { text-align: left; }
-  .prof-card b { color: var(--yellow); }
+  .choice-btn.prof-card b { color: #180d24; }
+  #board:has(#profOverlay:not(.hidden)) { min-height: 620px; }
 
   .next-hint { margin-top: 1.1rem; font-size: 0.75rem; font-weight: 600; color: var(--ink-faint); text-align: center; max-width: 406px; }
 </style>
@@ -155,7 +156,7 @@
     </div>
   </div>
 
-  <p class="next-hint">Redan byggd. Fler spel på startsidan.</p>
+  <p class="next-hint">Fler spel finns på startsidan.</p>
 </div>
 
 <script>

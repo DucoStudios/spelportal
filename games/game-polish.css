@@ -627,3 +627,17 @@ body[data-game-id="flykten"] .player.arcade-sprite {
 @media (prefers-reduced-motion: reduce) {
   body.arcade-object-pass .arcade-tile { transition: none; }
 }
+
+/* Mynten ska se ut som mynt och gå att läsa, även med det gemensamma knappskalet. */
+body[data-game-id="myntmatchen"] .coin-btn {
+  border-radius: 50% !important;
+  color: #2b1703 !important;
+  font-size: .95rem !important;
+  font-weight: 900 !important;
+  background: radial-gradient(circle at 32% 25%, #fff9b5, #f2bd39 60%, #d1912a) !important;
+}
+
+/* Långa rubriker får inte hamna under tillbakaknappen. */
+@media (max-width: 560px) {
+  body[data-game-id]:has(.fixed-back) .hero-title h1 { padding-inline: 2.4rem; }
+}
